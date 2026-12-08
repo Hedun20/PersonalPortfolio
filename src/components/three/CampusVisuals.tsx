@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo } from 'react';
+import { useLayoutEffect, useMemo } from 'react';
 import { useThree } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
@@ -74,43 +74,4 @@ export function CityLighting() {
       </group>)}
     </Environment>
   </>;
-}
-
-// Soft pools of illumination under the existing streetlights. The radial
-// texture is additive, not a new point light for every fixture; one batch.
-export function PavementLightPools() {
-  const { texture, matrices, colors }=useMemo(()=>{
-    const n=64,data=new Uint8Array(n*n*4);
-    for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-      const r=Math.hypot((x+.5)/n*2-1,(y+.5)/n*2-1);
-      const f=Math.max(0,1-r*r);
-      const i=(y*n+x)*4;
-      data[i]=data[i+1]=data[i+2]=255;data[i+3]=Math.round(255*f*f*f);
-    }
-    const texture=new THREE.DataTexture(data,n,n,THREE.RGBAFormat);
-    texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearFilter;texture.needsUpdate=true;
-    const matrices:THREE.Matrix4[]=[],colors:THREE.Color[]=[];
-    const object=new THREE.Object3D();
-    for(let i=0;i<17;i++){
-      const a=-1.48+i*2.96/16;
-      for(const radius of [9.38,12.17,25.15,36.85,47.85]){
-        object.position.set(Math.sin(a)*radius,radius>20?-.065:.031,4-Math.cos(a)*radius);
-        object.rotation.set(-Math.PI/2,0,a);
-        object.scale.set(1.95,1.6,1);object.updateMatrix();
-        matrices.push(object.matrix.clone());colors.push(new THREE.Color(i%5===0?'#dfb879':'#79c9ee'));
-      }
-    }
-    return {texture,matrices,colors};
-  },[]);
-  useEffect(()=>()=>texture.dispose(),[texture]);
-  const mesh=useMemo(()=>{
-    const geometry=new THREE.PlaneGeometry(1,1);
-    const material=new THREE.MeshBasicMaterial({map:texture,transparent:true,opacity:.20,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-1});
-    const result=new THREE.InstancedMesh(geometry,material,matrices.length);
-    matrices.forEach((matrix,i)=>{result.setMatrixAt(i,matrix);result.setColorAt(i,colors[i]);});
-    result.instanceMatrix.needsUpdate=true;if(result.instanceColor)result.instanceColor.needsUpdate=true;
-    result.computeBoundingSphere();result.raycast=()=>{};return result;
-  },[texture,matrices,colors]);
-  useEffect(()=>()=>{mesh.geometry.dispose();(mesh.material as THREE.Material).dispose();mesh.dispose();},[mesh]);
-  return <primitive object={mesh}/>;
 }
