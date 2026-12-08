@@ -16,7 +16,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci --ignore-scripts
+      - name: Install audit dependencies
+        run: |
+          if ! npm ci --ignore-scripts; then
+            echo '::warning::Lockfile install failed; using ephemeral resolution for diagnostic only'
+            npm install --ignore-scripts
+            git diff -- package-lock.json
+          fi
       - name: Static audit
         run: |
           echo "Source: $(git rev-parse HEAD)"
