@@ -18,6 +18,8 @@ jobs:
       - name: Install resolver dependencies
         run: |
           (cd . && npm ci --ignore-scripts --no-audit --no-fund)
+      - run: npm run lint
+      - run: npm run build
       - name: Fallow full baseline
         run: |
           status=0
