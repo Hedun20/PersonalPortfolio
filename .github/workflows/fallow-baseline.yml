@@ -1,0 +1,23 @@
+name: Fallow baseline audit
+on:
+  push:
+    branches:
+      - 'audit/fallow-baseline-20261208'
+permissions:
+  contents: read
+jobs:
+  fallow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Static audit
+        run: |
+          echo "Source: $(git rev-parse HEAD)"
+          npx --yes fallow@3.54.0
