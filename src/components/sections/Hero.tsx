@@ -57,23 +57,23 @@ export default function Hero() {
       <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
         <motion.div variants={containerVariants} initial="hidden" animate="visible">
           <motion.p variants={itemVariants} className="section-label mb-6 tracking-wider">
-            INTELLIGENCE ARCHITECT
+            TYMUR ABBASOV · SOFTWARE ENGINEER
           </motion.p>
 
           <motion.h1
             variants={itemVariants}
             className="font-heading text-5xl font-bold leading-[1.08] sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-glow"
           >
-            Engineering Intelligence.{' '}
+            Senior Full-Stack Engineer.{' '}
             <br />
-            <span className="gradient-text">Architecting the Future.</span>
+            <span className="gradient-text">Technical Lead & Architect.</span>
           </motion.h1>
 
           <motion.p
             variants={itemVariants}
             className="mt-8 text-lg sm:text-xl md:text-2xl text-text-secondary max-w-2xl mx-auto leading-relaxed"
           >
-            Building intelligent systems, scalable software, and private AI infrastructure.
+            7+ years of professional experience building business software, leading engineering teams and designing private AI systems. Based in Germany; open to international opportunities.
           </motion.p>
 
           <motion.div variants={itemVariants} className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
