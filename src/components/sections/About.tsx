@@ -20,7 +20,7 @@ const aboutSections = [
   {
     title: 'Technical Leadership',
     description:
-      'Guiding engineering teams through complex technical decisions. Setting standards for code quality, system design, and architectural patterns.',
+      'Promoted to Team Lead in 2023, leading five developers through technical interviews, recruitment, code reviews and task allocation.',
   },
 ];
 
@@ -52,7 +52,7 @@ export default function About() {
         >
           <p className="section-label mb-4">About</p>
           <h2 className="section-title text-text-main">
-            Architecting intelligent systems with precision and purpose.
+            From frontend developer to technical lead and software architect.
           </h2>
         </motion.div>
 
@@ -90,7 +90,7 @@ export default function About() {
           transition={{ duration: 0.5, delay: 0.8 }}
           className="mt-8 text-center text-text-secondary max-w-xl mx-auto"
         >
-          Focused on building systems that are not just functional, but elegant in their architecture and intelligent in their execution.
+          Available within 1–2 weeks. Open to remote engineering and technical leadership opportunities.
         </motion.p>
       </div>
     </section>
