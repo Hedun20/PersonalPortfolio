@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
 
 interface ProjectCardProps {
   name: string;
@@ -49,12 +48,6 @@ function ProjectCard({ name, description, technologies, focus, color, index }: P
         ))}
       </div>
 
-      {/* Interactive hover indicator */}
-      <div className="flex items-center gap-2 text-sm font-heading text-text-secondary group-hover:text-accent-primary transition-colors duration-300">
-        <span>Explore</span>
-        <ArrowRight size={16} className="-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300" />
-      </div>
-
       {/* Subtle glow on hover */}
       <div
         className="absolute -bottom-16 -right-16 w-40 h-40 rounded-full opacity-0 group-hover:opacity-[0.04] blur-[60px] transition-opacity duration-500 pointer-events-none"
@@ -67,35 +60,17 @@ function ProjectCard({ name, description, technologies, focus, color, index }: P
 const projectsData = [
   {
     name: 'THAI / Bright Mind',
-    description:
-      'A local-first AI platform for private document processing, OCR, RAG-based retrieval, intelligent agents, and permission-aware business workflows.',
-    technologies: ['OCR', 'RAG', 'Embeddings', 'Local LLMs', 'RBAC'],
-    focus: 'Private AI & Document Intelligence',
+    description: 'Founder and architect of a local-first AI document platform, covering OCR, retrieval, agents and permission-aware workflows. Currently undergoing internal corporate pilot testing with ITCP BV.',
+    technologies: ['OCR', 'RAG', 'Local LLMs', 'RBAC', 'TypeScript'],
+    focus: 'Founder & Software Architect',
     color: '#38BDF8',
   },
   {
-    name: 'Enterprise CRM',
-    description:
-      'A full-stack business management platform featuring scalable backend architecture, role-based permissions, document management, and workflow automation.',
-    technologies: ['React', 'Node.js', 'PostgreSQL', 'TypeScript'],
-    focus: 'Enterprise Software Architecture',
+    name: 'ITCP CRM',
+    description: 'Independently designed and implemented an internal CRM in six months. Used by at least five staff members, with role-based access, document management and business workflows.',
+    technologies: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB'],
+    focus: 'End-to-end Product Development',
     color: '#8B5CF6',
-  },
-  {
-    name: 'AI Automation Infrastructure',
-    description:
-      'Systems that connect intelligent models, software tools, APIs, and automated engineering workflows into cohesive operational pipelines.',
-    technologies: ['AI Agents', 'APIs', 'Workflows', 'Automation'],
-    focus: 'Intelligent System Integration',
-    color: '#34D399',
-  },
-  {
-    name: 'Interactive Engineering Experiments',
-    description:
-      'Explorations at the intersection of local AI models, intelligent agents, real-time 3D interfaces, and advanced web technologies.',
-    technologies: ['Three.js', 'Local LLMs', 'WebGL', 'React'],
-    focus: 'Research & Creative Engineering',
-    color: '#F472B6',
   },
 ];
 
@@ -118,7 +93,7 @@ export default function Projects() {
         >
           <p className="section-label mb-4">Projects</p>
           <h2 className="section-title text-text-main">
-            Featured work and engineering experiments.
+            Two products. End-to-end ownership.
           </h2>
         </motion.div>
 
