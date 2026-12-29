@@ -3,6 +3,9 @@
 ## Objective
 Transform the PersonalPortfolio project into an immersive 3D engineering portfolio for **Tymur Abbasov** (Senior Full-Stack / AI & LLM Systems Engineer), preserving existing working components while fixing bugs and adding 3D zones, modes, and responsive design.
 
+## Current delivery
+The main branch prioritizes the fast, accessible recruiting portfolio and two interactive examples. The campus and full WebGL modes below remain experimental. They are outside the current preview.
+
 ## Design Identity
 - **Palette**: Dark graphite/obsidian (`#05070B`) with electric blue/cyan accents (`#38BDF8`)
 - **Typography**: Inter (body) + Space Grotesk (headings)
@@ -40,5 +43,5 @@ npm run dev     # vite
 
 ## Constraints
 - Do **not** fabricate professional experience, metrics, or clients
-- Do **not** deploy, push, or publish
+- Owner update, 29 December 2026. Verified changes may be pushed to GitHub. Deployment is limited to the owner-only preview. No public launch, personal email or phone.
 - Maintain this plan and DEVELOPMENT_PROGRESS.md

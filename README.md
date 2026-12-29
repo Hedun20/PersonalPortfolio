@@ -1,75 +1,20 @@
-# React + TypeScript + Vite
+# Tymur Abbasov · Engineering portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An English portfolio for senior full-stack and applied AI work. Built with React, TypeScript and Vite. The interactive examples use synthetic data, with no request to a customer system or external AI service.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 24 and npm 11. Run `npm ci`, then `npm run dev`. Use `npm run lint` and `npm run build` before shipping. The static export is in `dist/`. The production preview is restricted to the owner.
 
-## React Compiler
+## Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `src/data/contact.ts` holds the approved LinkedIn and GitHub URLs. Keep private contact details out of source, examples and generated output.
+- `src/components/sections/Projects.tsx` contains the ITCP CRM lifecycle and Bright Mind comparison examples. These examples only change local UI state.
+- `src/components/three/knot.ts` projects a parametric 3D trefoil onto Canvas. Motion pauses off screen and on hidden tabs. Visitors can pause it, and reduced motion starts it paused.
+- `src/portfolio.css` provides the responsive layout and uses locally bundled Inter and Space Grotesk fonts.
 
-## Expanding the ESLint configuration
+## Regression checklist
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Check the home, work, experience, stack and contact links with the keyboard. Test navigation at narrow widths, Escape, reduced motion, both project controls, and both professional profile links. Keep contact details available even when animation is disabled. Compare document width with the viewport at phone, tablet and desktop sizes.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+The earlier experimental campus design remains a separate GitHub branch. Preview deployment never implies permission to open the site to the public.

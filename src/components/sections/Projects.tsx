@@ -1,109 +1,70 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useState } from 'react';
+import { FileText, GitCompare, Check } from 'lucide-react';
 
-interface ProjectCardProps {
-  name: string;
-  description: string;
-  technologies: string[];
-  focus: string;
-  color: string;
-  index: number;
-}
-
-function ProjectCard({ name, description, technologies, focus, color, index }: ProjectCardProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.6, delay: index * 0.12 }}
-      className="group relative glass-card p-6 sm:p-8 overflow-hidden hover:border-accent-primary/30 transition-all duration-500"
-    >
-      {/* Top accent line */}
-      <div
-        className="absolute top-0 left-0 right-0 h-[2px] opacity-40 group-hover:opacity-100 transition-opacity duration-300"
-        style={{ backgroundColor: color }}
-      />
-
-      <div className="mb-6">
-        <h3 className="font-heading text-xl font-semibold text-text-main mb-2 group-hover:text-accent-primary transition-colors duration-300">
-          {name}
-        </h3>
-        <p className="text-xs tracking-wider uppercase" style={{ color: `${color}CC` }}>
-          {focus}
-        </p>
-      </div>
-
-      <p className="text-sm text-text-secondary leading-relaxed mb-6">{description}</p>
-
-      {/* Technologies */}
-      <div className="flex flex-wrap gap-2 mb-6">
-        {technologies.map((tech) => (
-          <span
-            key={tech}
-            className="px-2.5 py-1 text-xs rounded-md bg-white/[0.04] text-text-secondary border border-border-subtle"
-          >
-            {tech}
-          </span>
-        ))}
-      </div>
-
-      {/* Subtle glow on hover */}
-      <div
-        className="absolute -bottom-16 -right-16 w-40 h-40 rounded-full opacity-0 group-hover:opacity-[0.04] blur-[60px] transition-opacity duration-500 pointer-events-none"
-        style={{ backgroundColor: color }}
-      />
-    </motion.div>
-  );
-}
-
-const projectsData = [
-  {
-    name: 'THAI / Bright Mind',
-    description: 'Founder and architect of a local-first AI document platform, covering OCR, retrieval, agents and permission-aware workflows. Currently undergoing internal corporate pilot testing with ITCP BV.',
-    technologies: ['OCR', 'RAG', 'Local LLMs', 'RBAC', 'TypeScript'],
-    focus: 'Founder & Software Architect',
-    color: '#38BDF8',
-  },
-  {
-    name: 'ITCP CRM',
-    description: 'Independently designed and implemented an internal CRM in six months. Used by at least five staff members, with role-based access, document management and business workflows.',
-    technologies: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB'],
-    focus: 'End-to-end Product Development',
-    color: '#8B5CF6',
-  },
+const stages = [
+  {tab:'Quotation',id:'Q-042',state:'Accepted',desc:'Quoted work',info:'The project team agrees on quantities and prices.'},
+  {tab:'Order',id:'PO-042',state:'Approved',desc:'Ordered work',info:'The approved order links back to the quotation.'},
+  {tab:'Invoice',id:'INV-042',state:'Draft',desc:'Billed work',info:'Finance can trace the draft back to the order before sending it.'},
 ];
 
-export default function Projects() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-60px' });
+function Workflow(){
+  const [selected, setSelected]=useState(0);
+  const stage=stages[selected];
+  return <div className="demo crm" aria-label="Illustrative CRM workflow">
+    <div className="demo-bar"><FileText size={18}/>Project Atlas <small>Sample data</small></div>
+    <div className="seg" role="group" aria-label="Choose a document">
+      {stages.map((s,i)=><button key={s.id} aria-pressed={i===selected} onClick={()=>setSelected(i)}>{s.tab}</button>)}
+    </div>
+    <div aria-live="polite">
+      <div className="doc-title"><b>{stage.id}</b><span>{stage.state}</span></div>
+      <div className="doc-line"><span>{stage.desc}</span><b>€ 2,400.00</b></div>
+      <div className="doc-line"><span>Reference</span>{selected===0?'Atlas':stages[selected-1].id}</div>
+      <p>{stage.info}</p>
+    </div>
+  </div>
+}
 
-  return (
-    <section id="projects" className="relative py-24 sm:py-32 overflow-hidden">
-      {/* Background accent */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] rounded-full opacity-[0.015] blur-[150px] bg-accent-secondary pointer-events-none" />
+function Comparison(){
+  const [changes,setChanges]=useState(true);
+  return <div className="demo ai" aria-label="Illustrative version comparison">
+    <div className="demo-bar"><GitCompare size={18}/>Service agreement <small>Sample data</small></div>
+    <div className="seg" role="group" aria-label="Choose a version">
+      <button aria-pressed={!changes} onClick={()=>setChanges(false)}>Original</button>
+      <button aria-pressed={changes} onClick={()=>setChanges(true)}>Compare versions</button>
+    </div>
+    <div aria-live="polite">
+      <div className="doc-title"><b>{changes?'Two changes':'Version 1'}</b><span>{changes?'Review':'Source'}</span></div>
+      <div className="doc-line"><span>Fee</span><div>{changes?<><del>€ 2,400</del> <ins>€ 2,650</ins></>:'€ 2,400'}</div></div>
+      <div className="doc-line"><span>Payment term</span><div>{changes?<><del>30 days</del> <ins>14 days</ins></>:'30 days'}</div></div>
+      <p>{changes?'The reviewer can check both changes against the original before drafting a response.':'The first version sets a fee of € 2,400 with payment due within 30 days.'}</p>
+    </div>
+  </div>;
+}
 
-      <div ref={ref} className="section-container">
-        {/* Section header */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-16 sm:mb-20"
-        >
-          <p className="section-label mb-4">Projects</p>
-          <h2 className="section-title text-text-main">
-            Two products. End-to-end ownership.
-          </h2>
-        </motion.div>
-
-        {/* Projects grid */}
-        <div className="grid gap-6 sm:grid-cols-2 max-w-5xl mx-auto relative z-[1]">
-          {projectsData.map((project, i) => (
-            <ProjectCard key={project.name} index={i} {...project} />
-          ))}
-        </div>
+export default function Projects(){
+  return <section id="projects" className="work wrap" aria-labelledby="work-title">
+    <p className="eyebrow"><span className="dash"/>Selected work</p>
+    <h2 id="work-title">Systems I’ve built<span>.</span></h2>
+    <article>
+      <div className="copy">
+        <p className="status"><Check size={16}/> In production · ITCP BV</p>
+        <h3>ITCP CRM</h3>
+        <p>I coordinated contractors on data centre projects before building the software our teams use to manage them. As the sole developer, I brought the CRM from a blank repository to production in six months.</p>
+        <p>More than 20 modules cover project work, purchasing and finance. I designed the data model, role-based access and document flows.</p>
+        <ul>{['React','TypeScript','Node.js','MongoDB'].map(x=><li key={x}>{x}</li>)}</ul>
       </div>
-    </section>
-  );
+      <Workflow/>
+    </article>
+    <article>
+      <div className="copy">
+        <p className="status">Personal project · In development</p>
+        <h3>THAI / Bright Mind</h3>
+        <p>When a contract changes, a reviewer needs to find the exact clause behind each difference. I’m building a private document assistant that connects answers to the source files.</p>
+        <p>The system combines OCR, retrieval and local language models. People can edit a draft and review its attachment before approving delivery.</p>
+        <ul>{['Python','TypeScript','PostgreSQL','Local LLMs'].map(x=><li key={x}>{x}</li>)}</ul>
+      </div>
+      <Comparison/>
+    </article>
+    <p className="disclaimer">Both interactive examples use fictional data. They illustrate the workflows without connecting to client systems.</p>
+  </section>
 }

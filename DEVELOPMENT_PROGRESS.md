@@ -1,3 +1,13 @@
+# Current preview · 29 December 2026
+
+- Repaired the npm lockfile for clean installs. Checked the TypeScript/Vite production build and ESLint.
+- Replaced placeholder links and made the two engineering cases interactive. Fictional data only.
+- Loaded local fonts and a lightweight 3D wireframe rendered on Canvas. The initial JavaScript build dropped from about 1,349 kB to 237 kB before compression.
+- Checked the mobile navigation, desktop project controls, comparison and motion toggle in Chromium. Real devices, Safari and Firefox remain to be verified.
+- Keep owner-only hosting. The legacy campus experiment remains separate.
+
+The sections below record the earlier exploration and are not release acceptance criteria.
+
 # Development Progress
 
 ## Stage 1 — Audit & Baseline ✅
